@@ -1,5 +1,5 @@
 # 🎧 AI + 센서 융합 기반 소음 패턴 분석형 집중 공간 어시스턴트
-> 사용 부품: Raspberry Pi + Sound Sensor (Yurobot v1.5)
+> 사용 하드웨어: Raspberry Pi + Sound Sensor (Yurobot v1.5) + DHT11 + BUZZER
 
 ---
 
