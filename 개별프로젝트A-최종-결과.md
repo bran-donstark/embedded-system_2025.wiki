@@ -195,7 +195,7 @@ return [gpioGreen, gpioRed, buzzer, uiTextMsg, uiLedMsg, msg, dbMsg];
 
 ---
 
-### 9. 아키텍처 결과본 
+### 9. 핵심 아키텍처 동작 결과본 
 
 <img width="1137" height="617" alt="image" src="https://github.com/user-attachments/assets/06000270-cbf5-47cb-9c51-23cc9ad4c36b" />
 
