@@ -1,4 +1,4 @@
-# 개별프로젝트 (2) — 🎧 AI + 센서 융합 기반 소음 패턴 분석형 집중 공간 어시스턴트 (v2 기획서)
+# 🎧 AI + 센서 융합 기반 소음 패턴 분석형 집중 공간 어시스턴트
 > 사용 부품(확정): Raspberry Pi + Sound Sensor(Yurobot v1.5) + DHT11 + (부저/LED) + Node-RED + MariaDB
 
 ---
