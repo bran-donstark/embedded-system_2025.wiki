@@ -1,5 +1,5 @@
 # 개별프로젝트 최종발표 보고서  
-## AI 얼굴 인식 기반 저비용 스마트 출입 관리 시스템 (Raspberry Pi · Node-RED · MariaDB) 
+## 📌AI 얼굴 인식 기반 저비용 스마트 출입 관리 시스템 (Raspberry Pi · Node-RED · MariaDB) 
 
 ### 📖1. 프로젝트 개요
 본 프로젝트는 라즈베리파이에서 얼굴 인식을 통해 출입 가능 여부를 판정하고, 결과를 Node-RED로 전송하여 LED/부저 및 대시보드 UI로 시각화하며, 동시에 MariaDB에 출입 로그를 저장하는 시스템을 구현하였다.  
@@ -7,7 +7,7 @@
 
 ---
 
-### 2. 목표 및 요구사항
+### 🎯2. 목표
 - 얼굴 인식 기반으로 **승인(granted) / 거절(denied)** 판정
 - Node-RED로 판정 결과 전달(HTTP POST)
 - 판정 결과에 따라 **LED/부저 제어** 및 **대시보드 출력**
@@ -16,7 +16,7 @@
 
 ---
 
-### 3. 개발 환경
+### ⚙️3. 개발 환경
 - HW: Raspberry Pi 4B
 - OS: Raspberry Pi OS (64-bit) — Debian Bookworm 기반
 - 언어/런타임: Python3, Node-RED
@@ -28,7 +28,7 @@
 
 ---
 
-### 4. 시스템 구성 및 데이터 흐름
+###  💻4.시스템 구성 및 데이터 흐름
 
 #### 전체 흐름(요약)
 1) **Python(face_auto.py)**: 카메라 입력 → 얼굴 탐지/안정화(HOG) → known_face와 비교/분석(CNN) → `granted/denied` 최종 판정  
@@ -42,7 +42,7 @@
 
 ---
 
-### 5. DB 설계
+### 🛠️5.DB 설계
 
 #### 5.1 DB/테이블
 - DB: `access_db`
@@ -60,7 +60,7 @@
 
 ---
 
-### 6. 구현 내용
+### 🔍6. 구현 내용
 
 #### 6.1 Python: face_auto.py (핵심 포인트)
 - 카메라 프레임을 축소(HOG 기반 얼굴 탐지)하여 라즈베리파이에서 동작하도록 처리
@@ -84,7 +84,7 @@
 
 ---
 
-### 7. 테스트 및 시연
+### 🚀7. 테스트 및 시연
 
 #### 7.1 HTTP 통신 정상 확인(curl)
 ```bash
@@ -132,7 +132,7 @@ sudo mysql -e "USE access_db; SELECT COUNT(*) AS last_5min FROM access_log WHERE
 
 ---
 
-### 8. 문제 해결 및 개선 사항
+### ✅8. 문제 해결 및 개선 사항
 
 #### Node-RED HTTP Response 타임아웃
 
@@ -195,7 +195,7 @@ return [gpioGreen, gpioRed, buzzer, uiTextMsg, uiLedMsg, msg, dbMsg];
 
 ---
 
-### 9. 핵심 아키텍처 동작 결과본 
+###🔥 9. 핵심 아키텍처 동작 결과본 
 
 <img width="1137" height="617" alt="image" src="https://github.com/user-attachments/assets/06000270-cbf5-47cb-9c51-23cc9ad4c36b" />
 
@@ -213,5 +213,5 @@ return [gpioGreen, gpioRed, buzzer, uiTextMsg, uiLedMsg, msg, dbMsg];
 
 - MariaDB SELECT 결과 화면(로그 누적)
 
-## 10. 결론
+## 💡10. 결론
 본 프로젝트는 라즈베리파이에서 얼굴 인식 기반 출입판정을 수행하고, Node-RED로 전송하여 LED/부저/대시보드로 결과를 출력하며 MariaDB에 출입 로그를 저장하는 시스템을 완성하였다. “출입판정 및 로그 관리”의 핵심 기능을 안정적으로 구현하여 확장 가능한 구조를 확보하였다.
