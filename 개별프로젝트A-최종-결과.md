@@ -87,7 +87,33 @@
 
 → Pi 환경에서 **속도·정확도 균형을 맞춘 최적의 선택**이었다.
 
-#### 6.2 Python: face_auto.py
+---
+
+#### 6.2 🪪 known_face(등록 얼굴) 등록 과정 (출입 ‘인가자’ 생성)
+
+출입 “인가자(등록자)”는 `known_face(N).jpg` 을 기준으로 등록하며 인가 순번으로 ID(N)를 지정,  
+이 이미지에서 추출한 얼굴 인코딩(특징 벡터)을 **기준값(known_encoding)**으로 사용한다.
+
+✅ **Step 1) 등록 얼굴 캡처 → known_face.jpg 생성**
+- 카메라 미리보기 실행 후, **스페이스바(SPACE)**를 눌러 현재 프레임을 저장
+- 저장 경로 예시: `/home/pi/known_face.jpg`
+
+✅ **Step 2) known_face.jpg에서 얼굴 인코딩 생성**
+- `face_recognition.load_image_file()`로 이미지 로드
+- `face_recognition.face_encodings()`로 **known_encoding**(기준 얼굴 벡터) 생성
+
+✅ **Step 3) 실시간 판정 시 비교**
+- 실시간 카메라 프레임에서 얼굴을 찾고(탐지),
+- 해당 얼굴의 인코딩을 만든 뒤,
+- `compare_faces([known_encoding], current_encoding, tolerance=0.45)`로 일치 여부 판단
+
+📌 **등록 이미지 품질 팁(성공률↑)**
+- 정면 얼굴 / 얼굴이 화면을 충분히 크게 차지 / 조명 균일(역광 X)
+- 흐릿한 프레임은 등록용으로 부적합 → 캡처 시 흔들림 최소화
+
+---
+
+#### 6.3 Python: face_auto.py
 - 카메라 프레임을 축소(HOG 기반 얼굴 탐지)하여 라즈베리파이에서 동작하도록 처리
 - 중앙 영역에 얼굴이 일정 시간(STABILITY_TIME) 유지될 때만 판정(CNN 기반 얼굴 분석)
 - 일정 시간(COOLDOWN_TIME) 내 중복 판정 방지
@@ -95,7 +121,7 @@
 
 ---
 
-#### 6.3 Node-RED: HTTP In → Function → (LED/부저/UI/DB) → HTTP Response
+#### 6.4 Node-RED: HTTP In → Function → (LED/부저/UI/DB) → HTTP Response
 - HTTP In에서 `/face_event` 요청 수신
 - 기존 구성에서 JSON Parse 노드 사용 시 msg.req/msg.res 흐름이 깨져 HTTP Response가 지연/누락되는 사례가 발생하여, JSON Parse 노드를 제거하고 Function 노드에서 직접 JSON 파싱/검증을 수행하도록 개선하였다.
 - Function 노드 Output 분기:
